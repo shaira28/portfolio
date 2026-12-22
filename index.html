@@ -67,7 +67,7 @@
         <div class="about-copy">
           <p>I’m Shaira Marie Ortega, an experienced customer service professional with a strong background in healthcare benefits, prescription drug plans, medical and prescription claims, and member support. I value empathy, patience, accuracy, and respectful communication in every customer interaction.</p>
           <p>Across healthcare, financial benefit, and telecommunications accounts, I have developed skills in resolving inquiries, interpreting benefits, supporting members, and working in line with company policies and procedures.</p>
-          
+          <p class="small-note">This introduction can be updated to reflect your actual work history, training, and achievements.</p>
         </div>
       </div>
     </section>
@@ -162,11 +162,35 @@
           <h2>Let’s make every interaction count.</h2>
           <p>I’d welcome the opportunity to contribute to a team that puts people and quality service first.</p>
         </div>
-        <a class="button light-button" href="mailto:ortegashairamarie07@gmail.com">Email me <span>↗</span></a>
+        <button class="button light-button" type="button" id="open-message">Email me <span>↗</span></button>
       </div>
       <p class="contact-hint">Email: ortegashairamarie07@gmail.com</p>
     </section>
   </main>
+
+
+  <div class="message-modal" id="message-modal" aria-hidden="true">
+    <div class="message-dialog" role="dialog" aria-modal="true" aria-labelledby="message-title">
+      <button class="modal-close" type="button" id="close-message" aria-label="Close message form">×</button>
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h2 id="message-title">Send Shaira a message</h2>
+      <p class="modal-intro">Have an opportunity or a question? Fill out the form below and your message will be sent to Shaira's email.</p>
+      <form class="message-form" action="https://formsubmit.co/ortegashairamarie07@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New portfolio message — Healthcare Customer Support Opportunity">
+        <input type="hidden" name="_template" value="table">
+        <label for="sender-name">Your name</label>
+        <input id="sender-name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+        <label for="sender-email">Your email</label>
+        <input id="sender-email" name="email" type="email" placeholder="name@company.com" autocomplete="email" required>
+        <label for="sender-subject">Subject</label>
+        <input id="sender-subject" name="subject" type="text" placeholder="What would you like to discuss?" required>
+        <label for="sender-message">Message</label>
+        <textarea id="sender-message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+        <button class="button primary send-button" type="submit">Send message <span>↗</span></button>
+        <p class="form-note">Your message will be delivered to ortegashairamarie07@gmail.com through FormSubmit.</p>
+      </form>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="wrap footer-inner">
@@ -176,6 +200,29 @@
     </div>
   </footer>
   <script>
+    const openMessage = document.getElementById('open-message');
+    const messageModal = document.getElementById('message-modal');
+    const closeMessage = document.getElementById('close-message');
+    function showMessageForm() {
+      messageModal.classList.add('visible');
+      messageModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      document.getElementById('sender-name').focus();
+    }
+    function hideMessageForm() {
+      messageModal.classList.remove('visible');
+      messageModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      openMessage.focus();
+    }
+    openMessage.addEventListener('click', showMessageForm);
+    closeMessage.addEventListener('click', hideMessageForm);
+    messageModal.addEventListener('click', event => {
+      if (event.target === messageModal) hideMessageForm();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && messageModal.classList.contains('visible')) hideMessageForm();
+    });
     const toggle = document.querySelector('.menu-toggle');
     const links = document.querySelector('.nav-links');
     toggle.addEventListener('click', () => {
