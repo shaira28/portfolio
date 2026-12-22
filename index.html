@@ -175,9 +175,10 @@
       <p class="eyebrow">GET IN TOUCH</p>
       <h2 id="message-title">Send Shaira a message</h2>
       <p class="modal-intro">Have an opportunity or a question? Fill out the form below and your message will be sent to Shaira's email.</p>
-      <form class="message-form" action="https://formsubmit.co/ortegashairamarie07@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New portfolio message — Healthcare Customer Support Opportunity">
-        <input type="hidden" name="_template" value="table">
+      <form class="message-form" id="message-form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Replace 1a76e202-ef49-4d97-bf7c-58f5837bdb3c with the key from your Web3Forms dashboard. -->
+        <input type="hidden" name="access_key" value="1a76e202-ef49-4d97-bf7c-58f5837bdb3c">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
         <label for="sender-name">Your name</label>
         <input id="sender-name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
         <label for="sender-email">Your email</label>
@@ -186,8 +187,8 @@
         <input id="sender-subject" name="subject" type="text" placeholder="What would you like to discuss?" required>
         <label for="sender-message">Message</label>
         <textarea id="sender-message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
-        <button class="button primary send-button" type="submit">Send message <span>↗</span></button>
-        <p class="form-note">Your message will be delivered to ortegashairamarie07@gmail.com through FormSubmit.</p>
+        <button class="button primary send-button" id="send-message" type="submit">Send message <span>↗</span></button>
+        <p class="form-note" id="form-status" role="status" aria-live="polite">Your message will be sent securely to Shaira's email.</p>
       </form>
     </div>
   </div>
@@ -222,6 +223,43 @@
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && messageModal.classList.contains('visible')) hideMessageForm();
+    });
+    const messageForm = document.getElementById('message-form');
+    const sendButton = document.getElementById('send-message');
+    const formStatus = document.getElementById('form-status');
+    messageForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const accessKey = messageForm.querySelector('[name="access_key"]').value.trim();
+      if (!accessKey || accessKey === '1a76e202-ef49-4d97-bf7c-58f5837bdb3c') {
+        formStatus.textContent = 'The contact form is not activated yet. Please add your Web3Forms access key to index.html.';
+        formStatus.classList.add('form-error');
+        return;
+      }
+      sendButton.disabled = true;
+      sendButton.textContent = 'Sending…';
+      formStatus.textContent = 'Sending your message securely…';
+      formStatus.classList.remove('form-error');
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(messageForm)
+        });
+        const result = await response.json();
+        if (response.ok && result.success) {
+          formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+          messageForm.reset();
+          messageForm.querySelector('[name="access_key"]').value = accessKey;
+        } else {
+          throw new Error(result.message || 'The message could not be sent. Please try again.');
+        }
+      } catch (error) {
+        formStatus.textContent = error.message || 'Something went wrong. Please try again later.';
+        formStatus.classList.add('form-error');
+      } finally {
+        sendButton.disabled = false;
+        sendButton.innerHTML = 'Send message <span>↗</span>';
+      }
     });
     const toggle = document.querySelector('.menu-toggle');
     const links = document.querySelector('.nav-links');
