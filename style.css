@@ -122,3 +122,22 @@ a { color: inherit; text-decoration: none; }
   .experience-top { flex-direction: column; gap: 12px; }
   .date-pill { align-self: flex-start; }
 }
+
+
+/* Employer message form modal */
+body.modal-open { overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+.message-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 22px; background: rgba(28,48,68,.55); backdrop-filter: blur(5px); overflow-y: auto; }
+.message-modal.visible { display: flex; }
+.message-dialog { position: relative; width: min(100%, 560px); max-height: calc(100vh - 44px); overflow-y: auto; padding: 38px; border: 1px solid #dce8f1; border-radius: 16px; background: #fff; box-shadow: 0 24px 80px rgba(22,48,73,.25); }
+.modal-close { position: absolute; top: 13px; right: 17px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #eff7fc; color: #527fa8; font-size: 1.8rem; line-height: 1; }
+.message-dialog h2 { margin: 8px 35px 8px 0; color: var(--ink); font: 800 1.8rem/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
+.modal-intro { margin-bottom: 22px; color: var(--muted); font-size: .92rem; }
+.message-form { display: grid; gap: 9px; }
+.message-form label { margin-top: 7px; color: #3e5d78; font-size: .85rem; font-weight: 700; }
+.message-form input, .message-form textarea { width: 100%; padding: 12px 14px; border: 1px solid #cfdfea; border-radius: 7px; outline: none; background: #fbfdff; color: var(--ink); font: 400 .95rem "DM Sans", sans-serif; }
+.message-form input:focus, .message-form textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(115,159,196,.15); }
+.message-form textarea { min-height: 130px; resize: vertical; }
+.send-button { justify-content: center; margin-top: 12px; border: 0; }
+.form-note { margin-top: 4px; color: #8295a6; font-size: .74rem; text-align: center; }
+@media (max-width: 560px) { .message-dialog { padding: 30px 21px 24px; } .message-dialog h2 { font-size: 1.5rem; } }
