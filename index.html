@@ -67,7 +67,7 @@
         <div class="about-copy">
           <p>I’m Shaira Marie Ortega, an experienced customer service professional with a strong background in healthcare benefits, prescription drug plans, medical and prescription claims, and member support. I value empathy, patience, accuracy, and respectful communication in every customer interaction.</p>
           <p>Across healthcare, financial benefit, and telecommunications accounts, I have developed skills in resolving inquiries, interpreting benefits, supporting members, and working in line with company policies and procedures.</p>
-          <p class="small-note">This introduction can be updated to reflect your actual work history, training, and achievements.</p>
+         
         </div>
       </div>
     </section>
@@ -164,7 +164,7 @@
         </div>
         <button class="button light-button" type="button" id="open-message">Email me <span>↗</span></button>
       </div>
-      <p class="contact-hint">Email: ortegashairamarie07@gmail.com</p>
+      <p class="contact-hint">If the button doesn't work you can email here: ortegashairamarie07@gmail.com</p>
     </section>
   </main>
 
@@ -176,7 +176,7 @@
       <h2 id="message-title">Send Shaira a message</h2>
       <p class="modal-intro">Have an opportunity or a question? Fill out the form below and your message will be sent to Shaira's email.</p>
       <form class="message-form" id="message-form" action="https://api.web3forms.com/submit" method="POST">
-        <!-- Replace 1a76e202-ef49-4d97-bf7c-58f5837bdb3c with the key from your Web3Forms dashboard. -->
+        <!-- Web3Forms access key configured. -->
         <input type="hidden" name="access_key" value="1a76e202-ef49-4d97-bf7c-58f5837bdb3c">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
         <label for="sender-name">Your name</label>
@@ -230,7 +230,7 @@
     messageForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       const accessKey = messageForm.querySelector('[name="access_key"]').value.trim();
-      if (!accessKey || accessKey === '1a76e202-ef49-4d97-bf7c-58f5837bdb3c') {
+      if (!accessKey) {
         formStatus.textContent = 'The contact form is not activated yet. Please add your Web3Forms access key to index.html.';
         formStatus.classList.add('form-error');
         return;
